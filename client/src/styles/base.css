@@ -1,0 +1,141 @@
+/* ===== Design tokens =====
+   Change a colour here and it changes everywhere. Dark theme values live under
+   [data-theme='dark']. The theme is switched by the button in the top bar. */
+
+:root {
+  color-scheme: light;
+
+  /* surfaces */
+  --canvas: #f2f4f7;
+  --surface: #ffffff;
+  --surface-2: #f7f8fa;
+  --line: #e2e6ec;
+  --line-strong: #c9d0da;
+
+  /* text */
+  --text: #0f1a2b;
+  --text-2: #475467;
+  --muted: #667085;
+
+  /* brand accent (teal) */
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #e0f2ef;
+  --on-accent: #ffffff;
+
+  /* sidebar stays dark in both themes */
+  --nav-bg: #0c1524;
+  --nav-text: #9aa7ba;
+  --nav-hover: rgba(255, 255, 255, 0.06);
+  --nav-active: rgba(255, 255, 255, 0.1);
+  --nav-line: rgba(255, 255, 255, 0.08);
+
+  /* severity */
+  --sev-critical: #c2261f; --sev-critical-bg: #fdeceb;
+  --sev-high: #bf5b0b;     --sev-high-bg: #fdefe0;
+  --sev-medium: #956206;   --sev-medium-bg: #faf1d3;
+  --sev-low: #2d7a4d;      --sev-low-bg: #e5f3ea;
+
+  /* incident status */
+  --st-open: #1d4fd1;          --st-open-bg: #e6edfc;
+  --st-investigating: #6a3dc0; --st-investigating-bg: #efe9fb;
+  --st-resolved: #1e7549;      --st-resolved-bg: #e3f3ea;
+
+  /* service health */
+  --h-operational: #1e7549; --h-operational-bg: #e3f3ea;
+  --h-degraded: #956206;    --h-degraded-bg: #faf1d3;
+  --h-outage: #c2261f;      --h-outage-bg: #fdeceb;
+
+  /* feedback */
+  --danger: #c2261f;
+  --danger-bg: #fdeceb;
+  --success: #1e7549;
+
+  --shadow-pop: 0 12px 32px rgba(15, 26, 43, 0.18), 0 2px 6px rgba(15, 26, 43, 0.08);
+  --focus: 0 0 0 3px rgba(15, 118, 110, 0.3);
+
+  --radius-panel: 10px;
+  --radius-control: 7px;
+
+  --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Roboto, Arial, sans-serif;
+  --font-mono: 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --canvas: #0a101b;
+  --surface: #111a29;
+  --surface-2: #162133;
+  --line: #213047;
+  --line-strong: #324560;
+
+  --text: #e8ecf3;
+  --text-2: #b3bdcf;
+  --muted: #8b97ac;
+
+  --accent: #3cc2b1;
+  --accent-hover: #5fd2c4;
+  --accent-soft: rgba(60, 194, 177, 0.14);
+  --on-accent: #04201c;
+
+  --nav-bg: #080d17;
+
+  --sev-critical: #ff8a82; --sev-critical-bg: rgba(255, 99, 88, 0.14);
+  --sev-high: #ffa45c;     --sev-high-bg: rgba(255, 140, 50, 0.14);
+  --sev-medium: #f0c24b;   --sev-medium-bg: rgba(240, 194, 75, 0.14);
+  --sev-low: #62cf8d;      --sev-low-bg: rgba(98, 207, 141, 0.14);
+
+  --st-open: #7ea4ff;          --st-open-bg: rgba(126, 164, 255, 0.15);
+  --st-investigating: #b79bff; --st-investigating-bg: rgba(183, 155, 255, 0.15);
+  --st-resolved: #62cf8d;      --st-resolved-bg: rgba(98, 207, 141, 0.14);
+
+  --h-operational: #62cf8d; --h-operational-bg: rgba(98, 207, 141, 0.14);
+  --h-degraded: #f0c24b;    --h-degraded-bg: rgba(240, 194, 75, 0.14);
+  --h-outage: #ff8a82;      --h-outage-bg: rgba(255, 99, 88, 0.14);
+
+  --danger: #ff8a82;
+  --danger-bg: rgba(255, 99, 88, 0.14);
+  --success: #62cf8d;
+
+  --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --focus: 0 0 0 3px rgba(60, 194, 177, 0.35);
+}
+
+/* ===== Reset & base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--canvas);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s, color 0.2s;
+}
+h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: 24px; letter-spacing: -0.02em; }
+p { margin: 0 0 8px; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+dl, dd { margin: 0; }
+
+:focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--radius-control); }
+
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+.nowrap { white-space: nowrap; }
+.mono { font-family: var(--font-mono); font-size: 12.5px; }
+.danger-text { color: var(--danger); }
+.success-text { color: var(--success); font-weight: 500; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

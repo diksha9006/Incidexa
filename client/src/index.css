@@ -1,0 +1,9 @@
+/* Incidexa styles. Split into small files so each one is easy to find:
+   base.css        colours (light + dark), fonts, resets
+   layout.css      sidebar, top bar, page frame
+   components.css  buttons, forms, badges, tables, modal, toasts...
+   pages.css       page-specific layouts + print styles */
+@import './styles/base.css';
+@import './styles/layout.css';
+@import './styles/components.css';
+@import './styles/pages.css';
