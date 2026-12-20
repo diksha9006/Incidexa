@@ -623,6 +623,26 @@ All demonstrated incidents and service disruptions are fictional.
 
 
 ---
+## Live Application
+
+Explore the fully deployed Incidexa MERN application.
+
+- **Live Application:** https://incidexa.vercel.app/
+- **GitHub Repository:** https://github.com/diksha9006/Incidexa
+- **Backend API Health:** https://incidexa.onrender.com/api/health
+- **Demonstration Video:** https://drive.google.com/file/d/1WMzYRiSvVKwkhRUMsoKWBkwvasmlyDA9/view?usp=sharing
+
+### Deployment Architecture
+
+- Frontend: Vercel
+- Backend: Render
+- Database: MongoDB Atlas
+- Version Control: GitHub
+
+> This application is an internship assessment demonstration
+> containing fictional incident and service data. The public
+> demo does not implement authentication. The backend uses
+> free hosting, so the initial request may take longer.
 
 ## Deployment
 
