@@ -853,7 +853,7 @@ AI recommendations were treated as suggestions requiring verification, rather th
 
 ## Developer
 
-**Diksha**
+**Diksha Waghmare**
 
 Software Developer Intern Assessment Candidate
 
