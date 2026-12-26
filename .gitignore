@@ -37,3 +37,6 @@ coverage/
 *.zip
 *.rar
 *.7z
+
+# Local development test harness
+server/local-pagination-test.cjs

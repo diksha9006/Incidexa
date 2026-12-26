@@ -1,7 +1,8 @@
+
 const mongoose = require('mongoose');
 const { SEVERITIES, STATUSES } = require('../config/constants');
 
-// One entry in the incident timeline ("Investigating database", "Fix deployed"...)
+// One entry in the incident timeline.
 const timelineSchema = new mongoose.Schema({
   message: {
     type: String,
@@ -12,10 +13,30 @@ const timelineSchema = new mongoose.Schema({
   },
   status: {
     type: String,
-    enum: { values: STATUSES, message: 'Status must be one of: ' + STATUSES.join(', ') },
+    enum: {
+      values: STATUSES,
+      message: 'Status must be one of: ' + STATUSES.join(', '),
+    },
     required: true,
   },
-  createdAt: { type: Date, default: Date.now },
+
+  // Original creation timestamp.
+  createdAt: {
+    type: Date,
+    default: Date.now,
+  },
+
+  // Protect system-generated and unclassified historical entries.
+  isSystem: {
+    type: Boolean,
+    default: true,
+  },
+
+  // Records when an editable timeline message was last modified.
+  editedAt: {
+    type: Date,
+    default: null,
+  },
 });
 
 const incidentSchema = new mongoose.Schema(
@@ -35,39 +56,66 @@ const incidentSchema = new mongoose.Schema(
     },
     severity: {
       type: String,
-      enum: { values: SEVERITIES, message: 'Severity must be one of: ' + SEVERITIES.join(', ') },
+      enum: {
+        values: SEVERITIES,
+        message: 'Severity must be one of: ' + SEVERITIES.join(', '),
+      },
       required: [true, 'Severity is required'],
     },
     status: {
       type: String,
-      enum: { values: STATUSES, message: 'Status must be one of: ' + STATUSES.join(', ') },
+      enum: {
+        values: STATUSES,
+        message: 'Status must be one of: ' + STATUSES.join(', '),
+      },
       default: 'Open',
     },
-    // Affected services (links to the Service collection)
-    services: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Service' }],
+
+    // Affected services.
+    services: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Service',
+      },
+    ],
+
     assignee: {
       type: String,
       trim: true,
       maxlength: [60, 'Assignee must be at most 60 characters'],
       default: '',
     },
-    // Short root-cause analysis. The long version lives in the Postmortem.
+
+    // Short root-cause analysis.
     rootCause: {
       type: String,
       trim: true,
       maxlength: [2000, 'Root cause must be at most 2000 characters'],
       default: '',
     },
+
     timeline: [timelineSchema],
-    // Set automatically when status becomes "Resolved"; used for MTTR.
-    resolvedAt: { type: Date, default: null },
-    // true only for records created by "npm run seed". Real records are never demo.
-    isDemo: { type: Boolean, default: false },
+
+    // Used for MTTR calculation.
+    resolvedAt: {
+      type: Date,
+      default: null,
+    },
+
+    // Identifies demo records.
+    isDemo: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );
 
-// Speeds up the filters and sorting used by the incident list.
-incidentSchema.index({ status: 1, severity: 1, createdAt: -1 });
+// Speeds up incident filtering and sorting.
+incidentSchema.index({
+  status: 1,
+  severity: 1,
+  createdAt: -1,
+});
 
 module.exports = mongoose.model('Incident', incidentSchema);
