@@ -1,34 +1,76 @@
-require('dotenv').config(); // loads server/.env into process.env
+const path = require('path');
+
+// Load server/.env regardless of the terminal directory.
+require('dotenv').config({
+  path: path.join(__dirname, '.env'),
+});
 
 const mongoose = require('mongoose');
 const app = require('./app');
 const connectDB = require('./config/db');
 
+const {
+  validateAuthConfig,
+} = require('./config/auth');
+
+const User = require('./models/User');
+const Session = require('./models/Session');
+const LoginAttempt = require('./models/LoginAttempt');
+
 const PORT = process.env.PORT || 5000;
 
 const start = async () => {
   try {
-    await connectDB(process.env.MONGO_URI);
-    const server = app.listen(PORT, () => console.log(`Incidexa API running on http://localhost:${PORT}`));
+    // Validate JWT configuration before starting the server.
+    validateAuthConfig();
 
-    // Close the HTTP server and the database connection cleanly (Ctrl+C or a deploy restart).
+    // Connect to MongoDB.
+    await connectDB(process.env.MONGO_URI);
+
+    // Ensure authentication indexes exist before
+    // accepting incoming API requests.
+    await Promise.all([
+      User.createIndexes(),
+      Session.createIndexes(),
+      LoginAttempt.createIndexes(),
+    ]);
+
+    const server = app.listen(PORT, () =>
+      console.log(
+        `Incidexa API running on http://localhost:${PORT}`
+      )
+    );
+
+    // Close the HTTP server and database connection cleanly
+    // when Ctrl+C is pressed or a deployment restarts.
     const shutdown = (signal) => {
-      console.log(`${signal} received, shutting down...`);
+      console.log(
+        `${signal} received, shutting down...`
+      );
+
       server.close(async () => {
         await mongoose.disconnect();
         process.exit(0);
       });
     };
+
     process.on('SIGINT', () => shutdown('SIGINT'));
     process.on('SIGTERM', () => shutdown('SIGTERM'));
   } catch (err) {
-    console.error('Failed to start server:', err.message);
+    console.error(
+      'Failed to start server:',
+      err.message
+    );
+
     process.exit(1);
   }
 };
 
 process.on('unhandledRejection', (reason) => {
-  console.error('Unhandled promise rejection:', reason);
+  console.error(
+    'Unhandled promise rejection:',
+    reason
+  );
 });
 
 start();

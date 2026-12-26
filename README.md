@@ -2,60 +2,96 @@
 # Incidexa — Incident Management & Postmortem Platform
 
 ![MERN Stack](https://img.shields.io/badge/Stack-MERN-14b8a6)
-![Tests](https://img.shields.io/badge/Tests-112%20Passing-brightgreen)
-![Version](https://img.shields.io/badge/Version-1.0.0-blue)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+![Tests](https://img.shields.io/badge/Tests-346%20Passing-brightgreen)
+![Authentication](https://img.shields.io/badge/Auth-JWT%20%26%20HttpOnly-blue)
+![RBAC](https://img.shields.io/badge/RBAC-3%20Roles-purple)
+![Version](https://img.shields.io/badge/Release-V2-orange)
 
-A full-stack incident management platform designed to help engineering and DevOps teams report, investigate, track and resolve incidents, document root causes, and manage corrective and preventive actions.
+A full-stack incident management and postmortem platform designed to help engineering and DevOps teams report, investigate, track and resolve incidents, document root causes, and manage corrective and preventive actions.
 
 Developed for the **Software Developer Intern Assessment at Frigga Cloud Labs**.
 
 ---
 
+## Project Links
+
+| Resource | Link |
+|---|---|
+| Live Application | [Incidexa](https://incidexa.vercel.app/) |
+| GitHub Repository | [Source Code](https://github.com/diksha9006/Incidexa) |
+| Backend Health | [API Health](https://incidexa.onrender.com/api/health) |
+| Demonstration Video | [Original Project Demo](https://drive.google.com/file/d/1WMzYRiSvVKwkhRUMsoKWBkwvasmlyDA9/view?usp=sharing) |
+
+> Release status: V2 has passed local backend regression testing and frontend production build verification. Deployment and final live verification are pending.
+>
+> The existing demonstration video represents the earlier version of the application.
+
+---
+
 ## Table of Contents
 
-- Project Overview
-- Problem Statement
-- Key Features
-- Technology Stack
-- System Architecture
-- Project Structure
-- Installation and Setup
-- Environment Variables
-- Running the Application
-- Demo Dataset
-- API Documentation
-- Testing and Quality Assurance
-- Security and Validation
-- Screenshots
-- Deployment
-- AI Development Experience
-- Known Limitations
-- Future Enhancements
-- Developer
+- [Project Overview](#project-overview)
+- [Problem Statement](#problem-statement)
+- [Key Features](#key-features)
+- [V2 Enhancements](#v2-enhancements)
+- [Authentication and Authorization](#authentication-and-authorization)
+- [Technology Stack](#technology-stack)
+- [System Architecture](#system-architecture)
+- [Project Structure](#project-structure)
+- [Installation and Setup](#installation-and-setup)
+- [Environment Variables](#environment-variables)
+- [Account Provisioning](#account-provisioning)
+- [Running the Application](#running-the-application)
+- [Demo Dataset](#demo-dataset)
+- [API Documentation](#api-documentation)
+- [Testing and Quality Assurance](#testing-and-quality-assurance)
+- [Security and Validation](#security-and-validation)
+- [Screenshots and Demonstration](#screenshots-and-demonstration)
+- [Deployment](#deployment)
+- [AI Development Experience](#ai-development-experience)
+- [Known Limitations](#known-limitations)
+- [Future Enhancements](#future-enhancements)
+- [Developer](#developer)
 
 ---
 
 ## Project Overview
 
-Incidexa provides a centralized workspace for managing the complete incident lifecycle, from initial reporting to resolution and postmortem analysis.
+Incidexa provides a centralized workspace for managing the complete incident lifecycle, from initial reporting to investigation, resolution and postmortem analysis.
 
-The application combines incident tracking, service health monitoring, interactive analytics, root-cause documentation and action-item management in a modern, responsive dashboard.
+The platform combines:
 
-All application records are stored in MongoDB and accessed through a structured REST API.
+- Incident lifecycle management.
+- Service health monitoring.
+- Interactive dashboard analytics.
+- Structured incident timelines.
+- Root-cause analysis.
+- Corrective and preventive action tracking.
+- Authentication and role-based access control.
+- Responsive light and dark interfaces.
+
+Application records are stored in MongoDB and accessed through a structured Express REST API.
+
+---
 
 ## Problem Statement
 
-Engineering teams often manage incidents through scattered messages, spreadsheets and disconnected tools. This makes it difficult to track incident ownership, investigation progress, resolution time and preventive actions.
+Engineering teams often manage incidents through scattered messages, spreadsheets and disconnected tools.
 
-Incidexa addresses these challenges by providing:
+This makes it difficult to track incident ownership, investigation progress, service disruptions, resolution time and preventive actions.
 
-- Centralized incident management.
-- Structured incident timelines.
-- Service health visibility.
-- Root-cause analysis and postmortem documentation.
-- Corrective and preventive action tracking.
-- Data-driven incident analytics.
+Incidexa addresses these challenges by providing a centralized, structured and role-controlled incident management workspace.
+
+### Typical Workflow
+
+1. An authorized user reports an incident.
+2. The incident is assigned a severity, owner and affected services.
+3. Engineers investigate and record timeline updates.
+4. The incident progresses through its lifecycle.
+5. Root causes and resolution details are documented.
+6. A postmortem is prepared.
+7. Corrective and preventive actions are assigned.
+8. Stakeholders review reports and dashboard analytics.
 
 ---
 
@@ -73,23 +109,26 @@ Incidexa addresses these challenges by providing:
 - Dynamic service disruption indicators.
 - API and database connectivity indicators.
 - Analytics calculated from stored application data.
+- Role-aware quick actions.
 
 ### Incident Management
 
-- Create, view, update and delete incidents.
-- Four severity levels: Critical, High, Medium and Low.
-- Incident lifecycle: Open, Investigating and Resolved.
-- Assign incidents to team members.
-- Associate incidents with affected services.
-- Timestamped incident timeline.
-- Automatic status-change recording.
-- Root-cause analysis.
-- Resolution duration calculation.
+- Create, view, update and delete incidents according to role permissions.
+- Severity levels: Critical, High, Medium and Low.
+- Lifecycle states: Open, Investigating and Resolved.
+- Incident ownership and assignment.
+- Association with affected services.
+- Server-side pagination.
 - Search, filtering and sorting.
+- Timestamped incident timelines.
+- Editing and deletion of ordinary timeline notes.
+- Protected automatic and status-changing timeline entries.
+- Root-cause documentation.
+- Resolution duration calculation.
 
 ### Service Management
 
-- Create, edit and delete services.
+- Role-controlled service creation, editing and deletion.
 - Service ownership and descriptions.
 - Health states: Operational, Degraded and Outage.
 - Linked incident tracking.
@@ -103,7 +142,7 @@ Incidexa addresses these challenges by providing:
 - Contributing factors.
 - What went well and what went wrong.
 - Lessons learned.
-- Automatically generated incident timeline.
+- Incident timeline integration.
 - Corrective and preventive actions.
 - Action owners, due dates and completion tracking.
 - Draft, In Review and Published workflow.
@@ -114,6 +153,8 @@ Incidexa addresses these challenges by providing:
 ### User Experience
 
 - Modern SaaS-style dashboard.
+- Dedicated login interface.
+- User profile and role information.
 - Light and dark themes.
 - Responsive application layout.
 - Reusable React components.
@@ -121,6 +162,124 @@ Incidexa addresses these challenges by providing:
 - Empty states and error messages.
 - Toast notifications.
 - Confirmation dialogs for destructive actions.
+- Permission-aware navigation and action controls.
+
+---
+
+## V2 Enhancements
+
+### 1. Server-Side Incident Pagination
+
+Incident listing supports server-side pagination with page sizes of 10, 20 and 50 records.
+
+Additional improvements include:
+
+- Search and filtering across incident records.
+- Severity, status and service filters.
+- Deterministic sorting.
+- Pagination metadata returned by the API.
+- URL-based filter and pagination state.
+- Page correction following record deletion.
+- Validation of invalid pagination parameters.
+- Protection against excessive pagination offsets.
+- Responsive pagination controls.
+
+### 2. Timeline Editing and Deletion
+
+Authorized users can edit or delete ordinary incident timeline notes.
+
+The application distinguishes between:
+
+- Ordinary user-created notes.
+- Automatic system-generated entries.
+- Status-changing timeline entries.
+- Legacy entries without explicit classification.
+
+System-generated, status-changing and unclassified legacy entries are protected against individual editing and deletion.
+
+Edited notes include an edited timestamp.
+
+These restrictions are enforced by the backend, not only by frontend controls.
+
+An administrator can still delete an entire incident through the authorized incident deletion workflow.
+
+### 3. Authentication and Role-Based Access Control
+
+V2 introduces:
+
+- Email and password authentication.
+- Password hashing using bcrypt.
+- Signed JWT access tokens.
+- HttpOnly browser session cookies.
+- Server-side session records and revocation.
+- Session restoration after page refresh.
+- Session expiration.
+- Login rate limiting.
+- Protected frontend routes.
+- Backend authentication middleware.
+- Backend role-based authorization.
+- Permission-aware frontend actions.
+- Controlled account provisioning.
+
+---
+
+## Authentication and Authorization
+
+### User Roles
+
+| Permission | Admin | Engineer | Viewer |
+|---|---|---|---|
+| View dashboard | Yes | Yes | Yes |
+| View incidents | Yes | Yes | Yes |
+| Create incidents | Yes | Yes | No |
+| Update incidents | Yes | Yes | No |
+| Delete incidents | Yes | No | No |
+| Add ordinary timeline notes | Yes | Yes | No |
+| Edit ordinary timeline notes | Yes | Yes | No |
+| Delete ordinary timeline notes | Yes | Yes | No |
+| Edit protected timeline entries | No | No | No |
+| Delete protected timeline entries | No | No | No |
+| View services | Yes | Yes | Yes |
+| Create services | Yes | No | No |
+| Update services | Yes | No | No |
+| Delete services | Yes | No | No |
+| View postmortems | Yes | Yes | Yes |
+| Create or update postmortems | Yes | Yes | No |
+| Delete postmortems | Yes | No | No |
+| Export available postmortem reports | Yes | Yes | Yes |
+
+### Admin
+
+Administrators manage incidents, services, postmortems and ordinary timeline notes.
+
+### Engineer
+
+Engineers report and investigate incidents, update incident details, manage ordinary timeline notes and prepare postmortems.
+
+Engineers cannot delete entire incidents or postmortems, or modify service records.
+
+### Viewer
+
+Viewers have read-only access to dashboards, incidents, services and postmortem reports.
+
+The Viewer role is intended for internal stakeholders who require visibility without modification permissions.
+
+### Session Management
+
+- Browser authentication uses HttpOnly cookies.
+- Cookies use SameSite=Strict.
+- Secure cookies are enabled in production.
+- Access tokens expire after 15 minutes.
+- Session token hashes are stored in MongoDB.
+- Logout revokes the corresponding server-side session.
+- Protected requests verify the active session and current user role.
+- Browser session binding helps reject requests from stale account contexts.
+- Authentication tokens are not stored in localStorage or sessionStorage.
+- Bearer token authentication is also supported for direct API clients.
+
+There is no public registration or self-service role selection.
+
+Demo accounts are provisioned separately and credentials are shared privately with authorized reviewers.
 
 ---
 
@@ -137,16 +296,17 @@ Incidexa addresses these challenges by providing:
 | Backend | Node.js and Express 4.19.x |
 | Database | MongoDB Atlas |
 | ODM | Mongoose 9.13.6 |
+| Authentication | JSON Web Tokens |
+| Password Hashing | bcryptjs |
+| Session Management | HttpOnly cookies and MongoDB |
 | Environment Configuration | dotenv |
 | Cross-Origin Configuration | CORS |
-| Testing | Jest 29.7, Supertest 7 |
-| Test Database | mongodb-memory-server 12.1 |
+| Testing | Jest and Supertest |
+| Test Database | mongodb-memory-server |
 | Version Control | Git and GitHub |
-| Planned Backend Hosting | Render |
-| Planned Frontend Hosting | Vercel |
-| AI Development Assistant | CodeZero AI IDE |
-
-Versions shown are based on the current package manifests.
+| Backend Hosting | Render |
+| Frontend Hosting | Vercel |
+| AI Development Assistant | Code0 / CodeZero AI IDE |
 
 ---
 
@@ -156,30 +316,47 @@ Versions shown are based on the current package manifests.
 flowchart TD
     A[User Browser] --> B[React Frontend]
     B --> C[Axios API Client]
-    C --> D[Express REST API]
-    D --> E[Security and Validation Middleware]
-    E --> F[Routes and Controllers]
-    F --> G[Mongoose Models]
-    G --> H[(MongoDB Atlas)]
-    H --> G
-    G --> F
-    F --> D
+    C --> D[Same-Origin API Proxy]
+    D --> E[Express REST API]
+    E --> F[Security and Request Validation]
+    F --> G[Authentication and Authorization]
+    G --> H[Routes and Controllers]
+    H --> I[Mongoose Models]
+    I --> J[(MongoDB)]
+    J --> I
+    I --> H
+    H --> E
+    E --> D
     D --> C
     C --> B
 ```
 
 ### Architecture Overview
 
-- The React frontend handles navigation, forms, analytics and presentation.
-- Axios provides a centralized API communication layer.
+- React handles navigation, forms, analytics and presentation.
+- Axios provides centralized API communication.
+- Vite proxies local API requests to the backend.
+- Vercel rewrites production API requests to Render.
 - Express exposes REST endpoints.
-- Middleware handles validation, security headers and error responses.
-- Controllers implement application logic.
+- Authentication middleware verifies user sessions.
+- Authorization middleware enforces role permissions.
+- Controllers implement application workflows.
 - Mongoose provides schemas, validation and database operations.
-- MongoDB stores services, incidents and postmortems.
-- Automated tests verify business logic and API behavior.
+- MongoDB stores persistent application records.
+- Automated tests verify API behavior and business logic.
 
 The frontend does not connect directly to MongoDB.
+
+### Database Models
+
+| Model | Purpose |
+|---|---|
+| Incident | Incident records, severity, status, services and timelines |
+| Service | Service information, ownership and health |
+| Postmortem | Root-cause reports and action items |
+| User | User identity, password hash, role and account status |
+| Session | Hashed session tokens, expiry and revocation |
+| LoginAttempt | Login rate-limiting records |
 
 ---
 
@@ -197,13 +374,32 @@ Incidexa/
 |   |-- package-lock.json
 |   |-- .env.example
 |   |-- index.html
+|   |-- vite.config.js
+|   |-- vercel.json
 |   |
 |   |-- src/
 |       |-- components/
+|       |   |-- ProtectedRoute.jsx
+|       |   |-- Layout.jsx
+|       |   |-- Timeline.jsx
+|       |
 |       |-- context/
+|       |   |-- AuthContext.jsx
+|       |
 |       |-- hooks/
 |       |-- pages/
+|       |   |-- Login.jsx
+|       |   |-- Dashboard.jsx
+|       |   |-- Incidents.jsx
+|       |   |-- IncidentDetail.jsx
+|       |   |-- Services.jsx
+|       |   |-- ServiceDetail.jsx
+|       |   |-- Postmortems.jsx
+|       |   |-- Postmortem.jsx
+|       |
 |       |-- services/
+|       |   |-- api.js
+|       |
 |       |-- styles/
 |       |-- utils/
 |       |-- App.jsx
@@ -223,6 +419,10 @@ Incidexa/
 |   |-- models/
 |   |-- routes/
 |   |-- utils/
+|   |
+|   |-- scripts/
+|   |   |-- createUser.js
+|   |
 |   |-- tests/
 |       |-- api/
 |       |-- unit/
@@ -237,21 +437,23 @@ Incidexa/
     |-- screenshots/
 ```
 
+The structure above highlights the principal application files and directories.
+
 ---
 
 ## Installation and Setup
 
 ### Prerequisites
 
-- Node.js 24.x recommended (development environment).
+- Node.js 24.x recommended.
 - npm.
 - Git.
-- MongoDB Atlas account or a compatible MongoDB instance.
+- MongoDB Atlas account or compatible MongoDB instance.
 - Visual Studio Code or another code editor.
 
 ### 1. Clone the Repository
 
-```bash
+```powershell
 git clone https://github.com/diksha9006/Incidexa.git
 cd Incidexa
 ```
@@ -260,22 +462,31 @@ cd Incidexa
 
 From the project root:
 
-```bash
+```powershell
 npm ci --prefix server
 npm ci --prefix client
 ```
 
-### 3. Configure MongoDB Atlas
+### 3. Configure MongoDB
 
 1. Create a MongoDB Atlas cluster.
-2. Create a database user.
-3. Configure network access for your development IP address.
-4. Obtain the MongoDB connection string.
-5. Store it privately in `server/.env`.
+2. Create a restricted database user.
+3. Configure network access for authorized IP addresses.
+4. Obtain the private MongoDB connection string.
+5. Configure the backend environment file.
 
-Use a dedicated development database and restrict database access to authorized network addresses.
+Use a dedicated development or fictional demonstration database.
 
-Never commit database credentials to GitHub.
+Never commit database credentials.
+
+### 4. Create Environment Files
+
+```powershell
+Copy-Item server/.env.example server/.env
+Copy-Item client/.env.example client/.env
+```
+
+Edit the private backend environment file before starting the application.
 
 ---
 
@@ -283,16 +494,25 @@ Never commit database credentials to GitHub.
 
 ### Backend Configuration
 
-Create `server/.env` using `server/.env.example`.
+File: `server/.env`
 
 ```env
 PORT=5000
 NODE_ENV=development
-MONGO_URI=mongodb+srv://USERNAME:PASSWORD@CLUSTER/incidexa_preview?retryWrites=true&w=majority
+MONGO_URI=YOUR_PRIVATE_MONGODB_URI
 CLIENT_URL=http://localhost:5173
+JWT_SECRET=YOUR_GENERATED_64_CHARACTER_HEX_SECRET
 ```
 
-Replace the placeholder MongoDB credentials with your own private connection string.
+Generate a cryptographically random JWT secret:
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+Copy the generated value into the private backend environment file.
+
+Do not publish or share the generated secret.
 
 | Variable | Purpose |
 |---|---|
@@ -300,16 +520,69 @@ Replace the placeholder MongoDB credentials with your own private connection str
 | NODE_ENV | Application environment |
 | MONGO_URI | Private MongoDB connection string |
 | CLIENT_URL | Allowed frontend origin or comma-separated origins |
+| JWT_SECRET | Private JWT signing secret |
 
 ### Frontend Configuration
 
-Create `client/.env` using `client/.env.example`.
+File: `client/.env`
 
 ```env
-VITE_API_URL=http://localhost:5000/api
+VITE_API_URL=/api
 ```
 
-Vite environment variables are included in the frontend build. Do not store passwords, database credentials or private API keys in frontend environment variables.
+The current frontend API client uses same-origin `/api` requests.
+
+The local Vite proxy forwards these requests to:
+
+```text
+http://127.0.0.1:5000
+```
+
+For an alternative local backend port, set `API_PROXY_TARGET` before starting Vite.
+
+Never store private credentials in frontend environment variables.
+
+---
+
+## Account Provisioning
+
+The application does not provide public registration.
+
+Accounts are created using the controlled provisioning script:
+
+```text
+server/scripts/createUser.js
+```
+
+The script requires an explicitly selected MongoDB connection and database name.
+
+Example PowerShell configuration:
+
+```powershell
+$env:PROVISION_DB_NAME="incidexa_preview"
+$env:PROVISION_MONGO_URI="YOUR_PRIVATE_MONGODB_URI"
+
+node server/scripts/createUser.js
+```
+
+Replace the placeholder URI privately before executing the command.
+
+The script prompts for account information, role selection, password confirmation and explicit account creation approval.
+
+Passwords must satisfy the configured password requirements, including a minimum length of 12 characters.
+
+After provisioning, remove the temporary environment variables:
+
+```powershell
+Remove-Item Env:PROVISION_MONGO_URI
+Remove-Item Env:PROVISION_DB_NAME
+```
+
+Provision accounts only in a database that you own or are authorized to administer.
+
+Never include real passwords in source code, documentation or public GitHub issues.
+
+The provisioning script has passed syntax verification. Its deployment execution requires separate verification.
 
 ---
 
@@ -317,33 +590,39 @@ Vite environment variables are included in the frontend build. Do not store pass
 
 ### Terminal 1 — Backend
 
-```bash
-cd server
-npm run dev
+From the project root:
+
+```powershell
+npm run dev --prefix server
 ```
 
 Backend URL:
 
+```text
 http://localhost:5000
+```
 
 ### Terminal 2 — Frontend
 
-```bash
-cd client
-npm run dev
+```powershell
+npm run dev --prefix client
 ```
 
 Frontend URL:
 
+```text
 http://localhost:5173
+```
+
+Open the frontend and sign in using a provisioned account.
 
 ### Verify Backend Health
 
-Open:
+```powershell
+Invoke-RestMethod -Uri "http://localhost:5000/api/health"
+```
 
-http://localhost:5000/api/health
-
-Expected response:
+Example response:
 
 ```json
 {
@@ -357,13 +636,11 @@ The actual response also includes a timestamp.
 
 ### Production Frontend Build
 
-From the project root:
-
-```bash
+```powershell
 npm run build --prefix client
 ```
 
-The generated frontend files are located in:
+Generated frontend files:
 
 ```text
 client/dist/
@@ -373,9 +650,9 @@ client/dist/
 
 ## Demo Dataset
 
-Incidexa includes a fictional dataset for demonstrating application functionality and analytics.
+Incidexa includes a fictional seed dataset for demonstrating application functionality.
 
-| Dataset | Count |
+| Dataset | Original Seed Count |
 |---|---:|
 | Services | 8 |
 | Incidents | 30 |
@@ -385,101 +662,140 @@ Incidexa includes a fictional dataset for demonstrating application functionalit
 | Critical incidents | 6 |
 | Postmortems | 15 |
 
-The dataset includes realistic simulated incident histories, service health states, root causes, timeline events and action items.
+These counts describe the original seed dataset, not the current live database.
+
+The dataset includes simulated incident histories, service health states, root causes, timeline events and action items.
 
 ### Load Demo Data
 
-Configure the backend to use the dedicated `incidexa_preview` database with `NODE_ENV=development`.
+Configure the backend to use a disposable `incidexa_preview` database with `NODE_ENV=development`.
 
-```bash
-cd server
-npm run seed -- --yes
+```powershell
+npm run seed --prefix server -- --yes
 ```
 
 ### Remove Demo Data
 
-```bash
-npm run seed:clear
+```powershell
+npm run seed:clear --prefix server
 ```
 
 Demo records are identified using the `isDemo` field.
 
 The seed script is restricted to the dedicated preview database and is disabled in production.
 
-Only run seeding or cleanup commands against a disposable demo database. Back up important data and check record relationships before removing demo records.
+Only execute seeding or cleanup against a disposable demonstration database. Review record relationships and back up important data before deleting records.
 
-The service disruptions and incidents shown in the demonstration are fictional.
+All demonstration incidents and service disruptions are fictional.
 
 ---
 
 ## API Documentation
 
-Base URL:
+Local backend base URL:
 
 ```text
 http://localhost:5000/api
 ```
 
-### Services
+Browser requests use the same-origin `/api` proxy.
+
+Except for login and health checks, application endpoints require authentication.
+
+### Authentication
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | /services | List services |
-| GET | /services/:id | Get service details |
-| POST | /services | Create service |
-| PUT | /services/:id | Update service |
-| DELETE | /services/:id | Delete service |
+| POST | /auth/login | Authenticate a user |
+| GET | /auth/me | Retrieve authenticated user |
+| POST | /auth/logout | Revoke the current session |
+
+### Services
+
+| Method | Endpoint | Access |
+|---|---|---|
+| GET | /services | All roles |
+| GET | /services/:id | All roles |
+| POST | /services | Admin |
+| PUT | /services/:id | Admin |
+| DELETE | /services/:id | Admin |
 
 ### Incidents
 
-| Method | Endpoint | Description |
+| Method | Endpoint | Access |
 |---|---|---|
-| GET | /incidents | List and filter incidents |
-| GET | /incidents/:id | Get incident details |
-| POST | /incidents | Create incident |
-| PUT | /incidents/:id | Update incident |
-| DELETE | /incidents/:id | Delete incident |
-| POST | /incidents/:id/timeline | Add timeline update |
+| GET | /incidents | All roles |
+| GET | /incidents/:id | All roles |
+| POST | /incidents | Admin, Engineer |
+| PUT | /incidents/:id | Admin, Engineer |
+| DELETE | /incidents/:id | Admin |
+| POST | /incidents/:id/timeline | Admin, Engineer |
+| PUT | /incidents/:id/timeline/:entryId | Admin, Engineer |
+| DELETE | /incidents/:id/timeline/:entryId | Admin, Engineer |
 
-### Postmortems
+Timeline editing and deletion are restricted to ordinary entries.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | /postmortems | List postmortems |
-| GET | /postmortems/incident/:incidentId | Get postmortem |
-| PUT | /postmortems/incident/:incidentId | Create or update postmortem |
-| DELETE | /postmortems/incident/:incidentId | Delete postmortem |
+### Incident Pagination
 
-### Analytics and Health
+Example request:
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | /stats | Dashboard statistics |
-| GET | /health | API and database health |
+```text
+GET /api/incidents?page=1&limit=10
+```
 
-### Example Success Response
+Supported query parameters:
+
+| Parameter | Purpose |
+|---|---|
+| page | Requested page number |
+| limit | Page size: 10, 20 or 50 |
+| search | Incident search |
+| severity | Severity filter |
+| status | Incident status filter |
+| service | Affected service filter |
+| sort | Supported sorting option |
+
+Example response structure:
 
 ```json
 {
   "success": true,
-  "data": {}
+  "count": 55,
+  "total": 55,
+  "page": 1,
+  "limit": 10,
+  "totalPages": 6,
+  "data": []
 }
 ```
 
-### Example Error Response
+The example illustrates response metadata. Actual data contains the matching incident records.
 
-```json
-{
-  "success": false,
-  "message": "Validation failed",
-  "errors": [
-    {
-      "field": "title",
-      "message": "Title is required"
-    }
-  ]
-}
+### Postmortems
+
+| Method | Endpoint | Access |
+|---|---|---|
+| GET | /postmortems | All roles |
+| GET | /postmortems/incident/:incidentId | All roles |
+| PUT | /postmortems/incident/:incidentId | Admin, Engineer |
+| DELETE | /postmortems/incident/:incidentId | Admin |
+
+### Analytics and Health
+
+| Method | Endpoint | Access |
+|---|---|---|
+| GET | /stats | All authenticated roles |
+| GET | /health | Public |
+
+### Direct API Authentication
+
+Direct API clients can authenticate using email and password and use the returned Bearer token.
+
+```http
+Authorization: Bearer YOUR_ACCESS_TOKEN
 ```
+
+Browser clients use the cookie-based authentication workflow with the required browser request verification and session-binding headers.
 
 ### HTTP Status Codes
 
@@ -488,47 +804,73 @@ http://localhost:5000/api
 | 200 | Successful request |
 | 201 | Resource created |
 | 400 | Invalid request or validation error |
+| 401 | Missing, invalid or expired authentication |
+| 403 | Forbidden operation |
 | 404 | Resource not found |
 | 409 | Duplicate resource conflict |
 | 413 | Request body exceeds size limit |
+| 429 | Login rate limit exceeded |
 | 500 | Internal server error |
+| 503 | Service unavailable |
 
 ---
 
 ## Testing and Quality Assurance
 
-Incidexa includes automated unit and API integration tests using Jest, Supertest and an isolated in-memory MongoDB instance.
+Incidexa includes automated unit and API integration tests using Jest, Supertest and an isolated temporary MongoDB database.
 
-### Run Tests
+### Run Backend Tests
 
-```bash
+```powershell
 npm test --prefix server
 ```
 
-### Verified Test Results
+### Verified Backend Results
 
 | Metric | Result |
 |---|---|
-| Test suites | 8 passed / 8 total |
-| Automated tests | 112 passed / 112 total |
+| Test suites | 13 passed / 13 total |
+| Automated tests | 346 passed / 346 total |
 | Failed tests | 0 |
 | Pass rate | 100% |
-| Execution time | 10.57 seconds |
-| Verification date | 20 December 2026 |
+| Execution time | 54.49 seconds |
+| Verification date | 26 December 2026 |
 
-### Test Coverage Areas
+### Test Progression
+
+| Development Stage | Passing Tests |
+|---|---:|
+| Original implementation | 110 |
+| Error handling and security improvements | 112 |
+| Incident pagination | 143 |
+| Timeline editing and deletion | 169 |
+| Authentication and login protection | 225 |
+| Role-based access control | 315 |
+| Cookie sessions and session binding | 346 |
+
+### Automated Test Coverage Areas
 
 - MongoDB model validation.
 - Incident CRUD operations.
 - Service CRUD operations.
 - Postmortem CRUD operations.
-- Dashboard statistics.
-- MTTR calculations.
+- Dashboard statistics and MTTR.
 - Invalid ObjectId handling.
 - Required-field validation.
 - Invalid severity and status handling.
 - Duplicate resource handling.
 - Invalid query parameters.
+- Incident pagination and filtering.
+- Timeline editing and deletion.
+- Protected timeline entries.
+- Authentication and password validation.
+- Login rate limiting.
+- Session expiration and revocation.
+- HttpOnly cookie configuration.
+- Browser request verification.
+- Stale session-binding rejection.
+- Admin, Engineer and Viewer permissions.
+- Unauthorized modification prevention.
 - Malformed JSON handling.
 - Oversized request rejection.
 - CORS configuration.
@@ -536,45 +878,109 @@ npm test --prefix server
 - API health checks.
 - Demo dataset behavior.
 
-The database-backed tests use an isolated temporary MongoDB database rather than the application's Atlas database.
+Database-backed tests use an isolated test database rather than the deployed Atlas database.
 
-The initial test setup may require internet access to download a compatible MongoDB binary. Check the test output for any database setup or skipped-test warnings.
+The initial test setup may require internet access to download a compatible MongoDB binary.
 
-### Manual Functional Testing
+Check test output for setup failures or skipped tests.
 
-| Functionality | Result |
+### Frontend Production Build
+
+```powershell
+npm run build --prefix client
+```
+
+| Metric | Verified Result |
+|---|---|
+| Build status | Successful |
+| Vite version | 6.4.6 |
+| Modules transformed | 546 |
+| Build time | 6.21 seconds |
+| JavaScript bundle | 804.80 kB |
+| Compressed JavaScript | 232.24 kB |
+| CSS bundle | 45.47 kB |
+| Verification date | 26 December 2026 |
+
+The JavaScript bundle exceeds Vite's default chunk-size warning threshold. This is a performance improvement opportunity rather than a build failure.
+
+### Dependency Security Audit
+
+```powershell
+npm audit --prefix client
+npm audit --prefix server
+```
+
+| Application | Reported Vulnerabilities |
+|---|---:|
+| Frontend | 0 |
+| Backend | 0 |
+
+Verified on 26 December 2026.
+
+Dependency audit results do not guarantee the absence of application-level security vulnerabilities.
+
+### Manual Functional Verification
+
+| Functionality | Local Result |
 |---|---|
 | Dashboard analytics | Passed |
 | API and database connectivity | Passed |
-| Incident listing | Passed |
-| Incident creation | Passed |
-| Incident status updates | Passed |
-| Timeline recording | Passed |
-| Incident resolution | Passed |
-| Root-cause documentation | Passed |
-| Postmortem generation | Passed |
+| Incident listing and pagination | Passed |
+| Incident search and filtering | Passed |
+| Incident creation and editing | Passed |
+| Ordinary timeline note editing and deletion | Passed |
+| Protected timeline controls | Passed |
+| Postmortem creation and editing | Passed |
+| Postmortem deletion | Passed |
 | Corrective and preventive actions | Passed |
-| Action completion tracking | Passed |
-| Service creation | Passed |
-| Service health updates | Passed |
-| Service deletion | Passed |
-| Temporary QA data cleanup | Completed |
+| Admin login | Passed |
+| Engineer role workflow | Passed |
+| Viewer read-only workflow | Passed |
+| Session restoration after refresh | Passed |
+| Normal logout | Passed |
+| Cross-tab logout after refresh | Passed |
+| Browser cookie attribute inspection | Passed |
+| Selected mobile layout checks | Passed |
+| Complete Admin service workflow after session changes | Pending |
+| Failed logout recovery in browser | Pending |
+| Cross-account browser session verification | Pending |
+| Browser session expiration verification | Pending |
+| Comprehensive mobile and browser testing | Pending |
+| Production deployment verification | Pending |
 
-Postmortem publishing, export workflows and comprehensive mobile testing have not been independently verified in the final manual test session.
+Manual results are based on local developer verification.
 
-### Remaining Test Maintenance
+Automated backend tests cover additional authorization and session behavior, but do not replace browser-level testing.
+
+### Test Maintenance
+
+Known non-blocking warnings include:
 
 - Mongoose validateSync deprecation warnings.
-- Jest force-exit warning requiring further open-handle investigation.
-
-These warnings did not prevent the verified test run from passing.
+- Jest force-exit warning.
+- Vite JavaScript chunk-size warning.
 
 ---
 
 ## Security and Validation
 
-The application includes:
+Implemented security measures include:
 
+- Password hashing using bcrypt.
+- JWT signature and expiration verification.
+- Environment-based signing secrets.
+- HttpOnly session cookies.
+- Secure cookies in production.
+- SameSite cookie restrictions.
+- Server-side session token hashing.
+- Session revocation on logout.
+- Browser request verification.
+- Session-binding validation.
+- Login rate limiting by email and IP.
+- Database-backed user role verification.
+- Backend role-based authorization.
+- Protected frontend routes.
+- Protected system timeline entries.
 - Centralized JSON error handling.
 - Mongoose schema validation.
 - Required-field and enum validation.
@@ -585,70 +991,59 @@ The application includes:
 - Basic HTTP security headers.
 - Disabled X-Powered-By response header.
 - 100 KB JSON request body limit.
-- HTTP 413 handling for oversized requests.
-- Environment-based credential configuration.
 - Generic responses for unexpected internal errors.
+- Exclusion of private environment files from Git.
 
 ### Security Scope
 
-Incidexa is an internship assessment and demonstration application, not a production-ready multi-user incident management system.
+Incidexa is an internship assessment and demonstration application.
 
-Authentication, role-based authorization and rate limiting are future enhancements.
+It is not presented as a fully hardened production incident management system.
 
-CORS does not replace authentication or authorization. Anyone who can directly access an unrestricted API may be able to modify its data.
+Only fictional demonstration data should be used in the public deployment.
 
-Use only fictional data in a publicly accessible demonstration. Do not connect an unrestricted public deployment to sensitive or operational databases.
+Demo credentials must be distributed privately to authorized reviewers.
 
 ---
 
+## Screenshots and Demonstration
 
-## Project Demonstration Video
+### Original Project Demonstration
 
-[▶ Watch Incidexa Complete Project Demo](https://drive.google.com/file/d/1WMzYRiSvVKwkhRUMsoKWBkwvasmlyDA9/view?usp=sharing)
+[Watch Incidexa Complete Project Demo](https://drive.google.com/file/d/1WMzYRiSvVKwkhRUMsoKWBkwvasmlyDA9/view?usp=sharing)
 
-The demonstration covers:
+The original demonstration covers:
 
 - Dashboard and dynamic analytics.
-- Complete incident management lifecycle.
+- Incident management lifecycle.
 - Incident investigation and timeline updates.
 - Root-cause analysis and resolution.
 - Postmortem creation and action tracking.
-- Corrective and preventive actions.
-- Service creation and health status management.
+- Service management.
 - Light and dark themes.
 - Full-stack MERN integration.
 
-All demonstrated incidents and service disruptions are fictional.
+The video predates the V2 authentication, pagination and timeline management enhancements.
 
+Updated V2 screenshots and live verification will be added following deployment.
 
+See the [screenshots directory](docs/screenshots/) for supporting documentation.
 
 ---
-## Live Application
-
-Explore the fully deployed Incidexa MERN application.
-
-- **Live Application:** https://incidexa.vercel.app/
-- **GitHub Repository:** https://github.com/diksha9006/Incidexa
-- **Backend API Health:** https://incidexa.onrender.com/api/health
-- **Demonstration Video:** https://drive.google.com/file/d/1WMzYRiSvVKwkhRUMsoKWBkwvasmlyDA9/view?usp=sharing
-
-### Deployment Architecture
-
-- Frontend: Vercel
-- Backend: Render
-- Database: MongoDB Atlas
-- Version Control: GitHub
-
-> This application is an internship assessment demonstration
-> containing fictional incident and service data. The public
-> demo does not implement authentication. The backend uses
-> free hosting, so the initial request may take longer.
 
 ## Deployment
 
-### Backend — Render
+### Deployment Architecture
 
-Deployment configuration:
+```mermaid
+flowchart LR
+    A[User Browser] --> B[Vercel React Frontend]
+    B --> C[Same-Origin API Rewrite]
+    C --> D[Render Express Backend]
+    D --> E[(MongoDB Atlas)]
+```
+
+### Backend — Render
 
 | Setting | Value |
 |---|---|
@@ -658,27 +1053,24 @@ Deployment configuration:
 | Build command | npm ci |
 | Start command | npm start |
 
-Configure these environment variables in Render:
+Configure the private Render environment variables:
 
 ```env
 NODE_ENV=production
 MONGO_URI=YOUR_PRIVATE_DEMO_DATABASE_URI
-CLIENT_URL=YOUR_VERCEL_FRONTEND_ORIGIN
+CLIENT_URL=https://incidexa.vercel.app
+JWT_SECRET=YOUR_PRIVATE_GENERATED_HEX_SECRET
 ```
 
 Render provides the service port through its environment.
 
 Configure MongoDB Atlas network access for the backend hosting environment.
 
-Verify deployment using:
+Backend health endpoint:
 
-```text
-https://YOUR_RENDER_SERVICE/api/health
-```
+https://incidexa.onrender.com/api/health
 
 ### Frontend — Vercel
-
-Deployment configuration:
 
 | Setting | Value |
 |---|---|
@@ -688,166 +1080,235 @@ Deployment configuration:
 | Build command | npm run build |
 | Output directory | dist |
 
-Configure the frontend environment variable:
+Frontend environment configuration:
 
 ```env
-VITE_API_URL=https://YOUR_RENDER_SERVICE/api
+VITE_API_URL=/api
 ```
 
-Configure SPA routing so direct navigation to React Router pages works correctly.
+The frontend uses same-origin API requests.
 
-After deployment, set the Render CLIENT_URL variable to the actual Vercel frontend origin.
+The Vercel rewrite configuration forwards `/api` requests to the Render backend and supports React Router navigation.
+
+Production API requests must preserve the browser origin, authentication headers and session cookies required by the authentication workflow.
 
 ### Deployment Verification Checklist
 
-- Backend health endpoint responds successfully.
-- MongoDB connection is active.
-- Frontend production build succeeds.
-- Dashboard retrieves data from the deployed API.
-- CORS allows the deployed frontend.
-- Direct navigation and page refresh work.
-- Public demonstration contains fictional data only.
+- [ ] Render backend deployed successfully.
+- [ ] MongoDB connection active.
+- [ ] JWT secret configured privately.
+- [ ] Demo accounts provisioned.
+- [ ] Vercel frontend deployed successfully.
+- [ ] Same-origin API proxy functioning.
+- [ ] Production Secure cookie verified.
+- [ ] Login and logout functioning.
+- [ ] Session restoration functioning.
+- [ ] Admin permissions verified.
+- [ ] Engineer permissions verified.
+- [ ] Viewer permissions verified.
+- [ ] Incident pagination functioning.
+- [ ] Timeline editing and deletion functioning.
+- [ ] Dashboard analytics functioning.
+- [ ] Direct navigation and page refresh functioning.
+- [ ] Login rate limiting verified behind hosting proxy.
+- [ ] Fictional demonstration data confirmed.
+- [ ] Reviewer credentials prepared privately.
 
-### Live Deployment Status
+The existing deployment links are retained. The V2 deployment checklist will be updated after actual verification.
 
-The latest application version has been verified locally.
-
-Final Render and Vercel deployment links will be added after successful public deployment verification.
+Free-tier backend hosting may introduce cold-start delays.
 
 ---
 
-## AI Development Experience — CodeZero
+## AI Development Experience
 
-As part of the Frigga Cloud Labs internship assessment, I used the CodeZero AI IDE extension in Visual Studio Code for three development activities.
+As part of the Frigga Cloud Labs internship assessment, I used the Code0 / CodeZero AI IDE extension in Visual Studio Code for five development and review activities.
 
-I used AI assistance to identify potential improvements, review automated testing and improve documentation. I independently checked recommendations against the existing source code and verified applicable changes through automated tests.
+AI-generated recommendations were reviewed against the existing implementation before applicable changes were made.
 
 ### Activity 1 — Code Quality and Security Review
 
-**Task performed**
+**Task**
 
-Review the MERN application architecture, API validation, MongoDB models, security configuration and deployment readiness.
+Review application architecture, API validation, database models, security configuration and deployment readiness.
 
-**Prompt summary**
+**Code0 contribution**
 
-Review the existing Incidexa project and identify code quality, security, validation and deployment issues. Provide file paths, severity, recommended fixes and verification methods without modifying files.
-
-**How CodeZero helped**
-
-CodeZero generated a structured review covering architecture, security middleware, CORS, data integrity and incident/postmortem workflows.
+Generated a structured review covering security middleware, CORS, data integrity and incident workflows.
 
 **Independent verification**
 
-I inspected the existing Express middleware, incident model, postmortem controller and automated tests.
+Inspected existing middleware, models, controllers and tests.
 
-Some recommendations were already implemented or inconsistent with the existing application workflow.
-
-For example, security headers and timeline status validation were already present. I also verified that the existing postmortem workflow intentionally supported reports before incident resolution.
+Identified recommendations that were already implemented or inconsistent with the intended workflow.
 
 **Outcome**
 
-I identified relevant deployment and security considerations while rejecting unnecessary or incorrect changes. Existing functionality was preserved.
+Preserved existing functionality and identified relevant security and deployment improvements.
 
 ### Activity 2 — Automated Testing and Error Handling
 
-**Task performed**
+**Task**
 
-Identify missing automated tests for API security, input validation and error handling.
+Identify missing tests for input validation, security and error handling.
 
-**Prompt summary**
+**Code0 contribution**
 
-Review existing tests and recommend three important missing test cases with file paths, suggested code and verification commands.
-
-**How CodeZero helped**
-
-CodeZero suggested additional security and request-validation tests, including oversized JSON request handling.
+Suggested additional request-validation and security test cases.
 
 **Independent verification**
 
-I inspected the existing API tests and error-handling middleware.
-
-I identified that the security-header test already existed and corrected the suggested oversized-request response from HTTP 400 to HTTP 413.
-
-I also added an independent test to verify that an unapproved origin does not receive CORS permission.
-
-**Changes implemented**
-
-- Added explicit HTTP 413 error handling.
-- Added a consistent oversized-request error message.
-- Added an oversized JSON request test.
-- Added an unapproved-origin CORS test.
+Confirmed that security-header coverage already existed and corrected the proposed oversized-request status code from HTTP 400 to HTTP 413.
 
 **Outcome**
 
-The automated test count increased from 110 to 112.
+Added oversized-request handling and an unapproved-origin CORS test.
 
-All 112 tests passed across eight test suites with zero failures.
+Automated tests increased from 110 to 112.
 
 ### Activity 3 — Documentation and Deployment Review
 
-**Task performed**
+**Task**
 
-Review README documentation, testing instructions, deployment configuration and submission readiness.
+Review project documentation, testing instructions and deployment readiness.
 
-**Prompt summary**
+**Code0 contribution**
 
-Review Incidexa documentation for the internship assessment, identify outdated instructions and recommend Render and Vercel deployment documentation without inventing URLs or exposing credentials.
-
-**How CodeZero helped**
-
-CodeZero identified missing deployment instructions, outdated testing information, incomplete AI experience documentation and missing screenshot references.
+Identified outdated testing information, missing deployment instructions and incomplete documentation.
 
 **Independent verification**
 
-I checked the existing README, current package manifests and verified automated test results.
-
-I distinguished required deployment configuration from optional configuration files and retained accurate descriptions of application limitations.
+Checked package manifests, existing documentation and actual test results.
 
 **Outcome**
 
-The README was updated with the current technology stack, verified test results, demo dataset, deployment instructions and genuine CodeZero development activities.
+Updated README, testing documentation and deployment configuration.
 
-Final deployment and screenshot verification remain separate submission tasks.
+### Activity 4 — Incident Pagination Review
+
+**Task**
+
+Review a server-side pagination approach for the incident listing workflow.
+
+**Code0 contribution**
+
+Generated an implementation plan and suggested pagination-related changes.
+
+**Independent verification**
+
+Identified inconsistencies between the reviewed checkout and the current project state.
+
+Rejected unsuitable automatic patches and reviewed the required pagination behavior before implementation.
+
+**Outcome**
+
+Implemented server-side pagination, filtering, sorting, pagination metadata and related validation with additional AI assistance and manual integration.
+
+Automated tests increased from 112 to 143.
+
+### Activity 5 — Authentication and RBAC Review
+
+**Task**
+
+Review a proposed authentication and role-based authorization architecture.
+
+**Code0 contribution**
+
+Generated a plan covering user models, password hashing, JWT authentication, session management and role permissions.
+
+**Independent verification**
+
+Reviewed the plan against the current application architecture and identified inconsistencies involving session storage, password handling, rate limiting and scope.
+
+Automatic implementation was not approved.
+
+**Outcome**
+
+Used applicable planning recommendations as input to a separately implemented and tested authentication architecture.
+
+The final application includes authentication, authorization, session management and login protection.
+
+The complete regression suite subsequently reached 346 passing tests.
 
 ### AI Usage Summary
 
-| Activity | AI Contribution | Independent Verification | Outcome |
-|---|---|---|---|
-| Code review | Identified potential issues | Inspected source and tests | Preserved correct existing behavior |
-| Testing | Suggested missing test cases | Corrected HTTP status and checked existing coverage | 112 passing tests |
-| Documentation | Identified outdated and missing sections | Checked manifests, README and test output | Updated documentation |
+| Activity | Code0 Contribution | Verified Outcome |
+|---|---|---|
+| Code review | Architecture and security suggestions | Existing behavior preserved |
+| Testing | Suggested additional test cases | 112 passing tests |
+| Documentation | Identified documentation gaps | Improved project documentation |
+| Pagination | Implementation planning and review | 143 passing tests |
+| Authentication and RBAC | Security architecture planning | Final regression: 346 passing tests |
 
-AI recommendations were treated as suggestions requiring verification, rather than automatically accepted changes.
+Code0 was used primarily for review, planning and recommendations.
+
+ChatGPT and other AI-assisted development tools also supported implementation, debugging, integration and documentation.
+
+Code0 is not credited with automatically implementing changes that were completed through separate development work.
+
+See [Code0 Activity Log](docs/CODE0_LOG.md) for additional details.
 
 ---
 
 ## Known Limitations
 
-- No authentication or role-based authorization.
-- No API rate limiting.
+- The application is an assessment demonstration rather than a fully hardened enterprise product.
+- Public registration and self-service account management are not implemented.
+- Accounts are provisioned through a controlled script.
+- Password reset and multi-factor authentication are not implemented.
+- Sessions expire after 15 minutes without automatic token renewal.
+- General API rate limiting is not implemented; login-specific rate limiting is available.
+- IP-based login limits require verification behind the production hosting proxy.
+- Repeated login attempts may temporarily restrict legitimate users.
+- Concurrent browser login and logout response ordering requires further testing.
+- Failed logout recovery depends on browser sessionStorage availability.
+- Comprehensive cross-account browser session testing remains pending.
 - Service health is updated manually.
-- No pagination for large incident datasets.
-- Timeline entries cannot be individually edited or deleted.
-- PDF export relies on the browser print functionality.
+- Incident pagination uses a bounded offset-based approach.
+- Uppercase ObjectId route handling requires further review.
+- PDF export relies on browser print functionality.
 - Automated frontend component and browser end-to-end tests are not included.
-- Test maintenance warnings remain.
-- Public deployment requires additional verification.
+- Comprehensive accessibility and mobile testing remain future work.
+- JavaScript bundle optimization is pending.
+- Mongoose and Jest maintenance warnings remain.
+- V2 production deployment and live verification remain pending.
 
 ---
 
 ## Future Enhancements
 
-- JWT authentication.
-- Role-based access control.
-- API rate limiting.
+Potential future improvements include:
+
+- User account administration interface.
+- Password reset and multi-factor authentication.
+- Session renewal and improved session management.
+- General API rate limiting.
+- Dedicated audit logs.
+- Reporter or issue-request workflow.
 - Automated uptime and service health monitoring.
 - Email and Slack notifications.
 - Incident escalation policies.
-- Pagination and advanced filtering.
-- Frontend and end-to-end automated testing.
-- Continuous integration and deployment pipelines.
-- Multi-team incident management.
 - Advanced reporting and analytics.
+- CSV export.
+- Multi-team incident management.
+- Frontend and browser end-to-end automated testing.
+- Continuous integration and deployment pipelines.
+- JavaScript code splitting and performance optimization.
+
+These items are proposed enhancements and are not represented as implemented features.
+
+---
+
+## Additional Documentation
+
+| Document | Purpose |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | Application architecture |
+| [Testing](docs/TESTING.md) | Testing and verification details |
+| [Changes](docs/CHANGES.md) | Development changes |
+| [Code0 Log](docs/CODE0_LOG.md) | AI-assisted development activities |
+| [GitHub Upload](docs/GITHUB_UPLOAD.md) | Repository upload guidance |
+| [Screenshots](docs/screenshots/) | Visual demonstration resources |
 
 ---
 
@@ -866,7 +1327,8 @@ Repository: https://github.com/diksha9006/Incidexa
 ## Acknowledgements
 
 - Frigga Cloud Labs — Internship assessment opportunity.
-- CodeZero AI IDE — AI-assisted development and review.
+- Code0 / CodeZero AI IDE — AI-assisted development and review.
+- ChatGPT and other AI-assisted development tools.
 - MongoDB Atlas — Database infrastructure.
 - React, Express, Node.js and the open-source development community.
 

@@ -3,7 +3,19 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  // strictPort: if 5173 is busy, stop with an error instead of silently using another
-  // port (the backend only allows http://localhost:5173 by default, see CLIENT_URL).
-  server: { port: 5173, strictPort: true },
+
+  server: {
+    port: 5173,
+    strictPort: true,
+
+    proxy: {
+      '/api': {
+        target:
+          process.env.API_PROXY_TARGET ||
+          'http://127.0.0.1:5000',
+
+        changeOrigin: true,
+      },
+    },
+  },
 });
